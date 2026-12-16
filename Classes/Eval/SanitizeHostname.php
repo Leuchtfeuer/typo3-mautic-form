@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Leuchtfeuer\Typo3MauticForm\Eval;
 
 use Leuchtfeuer\Typo3MauticForm\Service\SanitizingHostnameService;

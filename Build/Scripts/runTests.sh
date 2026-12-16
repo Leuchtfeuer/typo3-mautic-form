@@ -34,7 +34,7 @@ Options:
         TYPO3 version, only with -s composerUpdate. Default: 12.4
 
     -p <8.1|8.2|8.3|8.4|8.5>
-        PHP version. Default: 8.1
+        PHP version. Default: 8.1, with -s composer the PHP version of the last composerUpdate.
         The CI tests TYPO3 12.4 with PHP 8.1 to 8.4, TYPO3 13.4 and 14.3 with PHP 8.2 to 8.5.
 
     -h
@@ -48,7 +48,7 @@ Examples:
 
     # The same with TYPO3 14.3 and PHP 8.5
     $0 -t 14.3 -p 8.5 -s composerUpdate
-    $0 -p 8.5 -s composer tests
+    $0 -s composer tests
 
     # Run one functional test
     $0 -s composer tests:functional -- --filter pageRendersScriptTagOnlyForCompleteElements
@@ -79,6 +79,9 @@ SUFFIX="${RANDOM}"
 # throwaway copy selected with the "COMPOSER" environment variable, so "composer.json" is
 # never touched and the added TYPO3 requirement cannot be committed by accident.
 COMPOSER_BUILD_FILE="composer.build.json"
+INSTALLED_PHP_VERSION_FILE=".Build/runtests-php-version"
+CORE_VERSION_OPTION=""
+PHP_VERSION_OPTION=""
 
 OPTIND=1
 INVALID_OPTIONS=()
@@ -95,12 +98,14 @@ while getopts ":b:s:p:t:h" OPT; do
             ;;
         t)
             CORE_VERSION=${OPTARG}
+            CORE_VERSION_OPTION=${OPTARG}
             if ! [[ ${CORE_VERSION} =~ ^(12.4|13.4|14.3)$ ]]; then
                 INVALID_OPTIONS+=("${OPTARG}")
             fi
             ;;
         p)
             PHP_VERSION=${OPTARG}
+            PHP_VERSION_OPTION=${OPTARG}
             if ! [[ ${PHP_VERSION} =~ ^(8.1|8.2|8.3|8.4|8.5)$ ]]; then
                 INVALID_OPTIONS+=("${OPTARG}")
             fi
@@ -124,6 +129,16 @@ if [ ${#INVALID_OPTIONS[@]} -ne 0 ]; then
     echo >&2
     echo "Use \"Build/Scripts/runTests.sh -h\" to display help and valid options" >&2
     exit 1
+fi
+
+if [ -n "${CORE_VERSION_OPTION}" ] && [ "${TEST_SUITE}" != "composerUpdate" ]; then
+    echo "Option -t only applies to -s composerUpdate." >&2
+    exit 1
+fi
+
+# The installed packages only run on the PHP version they were resolved for.
+if [ "${TEST_SUITE}" = "composer" ] && [ -z "${PHP_VERSION_OPTION}" ] && [ -f "${INSTALLED_PHP_VERSION_FILE}" ]; then
+    PHP_VERSION=$(cat "${INSTALLED_PHP_VERSION_FILE}")
 fi
 
 if [ "${TEST_SUITE}" = "composerUpdate" ] && [ "${CORE_VERSION}" != "12.4" ] && [ "${PHP_VERSION}" = "8.1" ]; then
@@ -187,8 +202,12 @@ case ${TEST_SUITE} in
             && composer update --no-progress --no-interaction \
             && composer show | grep -E '^(typo3/cms-core|typo3/testing-framework|phpstan/phpstan) '; \
             COMPOSER_EXIT_CODE=\$?; rm -f ${COMPOSER_BUILD_FILE} ${COMPOSER_BUILD_FILE%.json}.lock; exit \$COMPOSER_EXIT_CODE"
+        rm -f "${INSTALLED_PHP_VERSION_FILE}"
         ${CONTAINER_BIN} run ${CONTAINER_COMMON_PARAMS} --name composer-update-${SUFFIX} -e COMPOSER=${COMPOSER_BUILD_FILE} ${ADVISORY_PARAMS} ${IMAGE_PHP} /bin/sh -c "${COMMAND}"
         SUITE_EXIT_CODE=$?
+        if [ ${SUITE_EXIT_CODE} -eq 0 ]; then
+            echo "${PHP_VERSION}" > "${INSTALLED_PHP_VERSION_FILE}"
+        fi
         ;;
     update)
         echo "> pull ghcr.io/typo3/core-testing-*:latest versions of those ones that exist locally"

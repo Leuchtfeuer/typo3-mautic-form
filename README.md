@@ -58,11 +58,11 @@ Build/Scripts/runTests.sh -s composer tests
 Build/Scripts/runTests.sh -s composer fix:cs
 ```
 
-Without options it uses TYPO3 12.4 and PHP 8.1. Select another combination with `-t` and `-p`, and pass the same `-p` to the following calls:
+Without options it installs TYPO3 12.4 with PHP 8.1. Select another combination with `-t` and `-p`; the following calls use the PHP version of the last installation:
 
 ```bash
 Build/Scripts/runTests.sh -t 14.3 -p 8.5 -s composerUpdate
-Build/Scripts/runTests.sh -p 8.5 -s composer tests
+Build/Scripts/runTests.sh -s composer tests
 ```
 
 `Build/Scripts/runTests.sh -h` lists all options.

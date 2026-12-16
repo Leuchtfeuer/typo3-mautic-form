@@ -35,7 +35,7 @@ Options:
 
     -p <8.1|8.2|8.3|8.4|8.5>
         PHP version. Default: 8.1
-        TYPO3 12.4 supports PHP 8.1 to 8.5, TYPO3 13.4 and 14.3 PHP 8.2 to 8.5.
+        The CI tests TYPO3 12.4 with PHP 8.1 to 8.4, TYPO3 13.4 and 14.3 with PHP 8.2 to 8.5.
 
     -h
         Show this help.

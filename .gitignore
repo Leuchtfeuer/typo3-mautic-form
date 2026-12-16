@@ -3,3 +3,6 @@
 /.Build/
 /vendor/
 composer.lock
+/.cache/
+/composer.build.json
+/var/

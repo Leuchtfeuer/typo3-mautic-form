@@ -28,6 +28,14 @@
         "typo3/cms-core": "^12.4 || ^13.4 || ^14.3",
         "typo3/cms-fluid-styled-content": "^12.4 || ^13.4 || ^14.3"
     },
+    "require-dev": {
+        "helmich/typo3-typoscript-lint": "^3.3",
+        "phpstan/phpstan": "^1.12 || ^2.1",
+        "saschaegerer/phpstan-typo3": "^1.10 || ^2.2 || ^3.1",
+        "symfony/translation": "^6.4 || ^7.4 || ^8.0",
+        "typo3/coding-standards": "^0.8 || ^0.9",
+        "typo3/testing-framework": "^8.3 || ^9.7"
+    },
     "autoload": {
         "psr-4": {
             "Leuchtfeuer\\Typo3MauticForm\\": "Classes/"
@@ -40,7 +48,17 @@
     },
     "extra": {
         "typo3/cms": {
-            "extension-key": "typo3_mautic_form"
+            "extension-key": "typo3_mautic_form",
+            "web-dir": ".Build/public"
         }
+    },
+    "config": {
+        "allow-plugins": {
+            "typo3/class-alias-loader": true,
+            "typo3/cms-composer-installers": true
+        },
+        "bin-dir": ".Build/bin",
+        "sort-packages": true,
+        "vendor-dir": ".Build/vendor"
     }
 }

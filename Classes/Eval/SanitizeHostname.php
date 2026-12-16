@@ -21,7 +21,7 @@ final class SanitizeHostname
         private readonly SanitizingHostnameService $sanitizingHostnameService,
     ) {}
 
-    public function evaluateFieldValue(string $value, string $isIn, bool &$set): string
+    public function evaluateFieldValue(string $value): string
     {
         return $this->sanitizingHostnameService->removeSchemeAndTrailingSlash($value);
     }

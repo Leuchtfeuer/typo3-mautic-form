@@ -67,7 +67,9 @@
         "ci:check:phpstan": "phpstan analyse --configuration=Build/config/phpstan/phpstan.neon --error-format=github --no-progress",
         "ci:check:typoscript": "typoscript-lint --config=Build/config/typoscript-lint/config.yaml --fail-on-warnings --format=checkstyle",
         "ci:check:xliff": "php Build/Scripts/xliffLint.php Resources/Private/Language --format=github",
-        "fix:cs": "php-cs-fixer fix --config=Build/config/php-cs-fixer/config.php"
+        "ci:tests:unit": "phpunit --configuration=Tests/Build/UnitTests.xml --no-progress",
+        "fix:cs": "php-cs-fixer fix --config=Build/config/php-cs-fixer/config.php",
+        "tests:unit": "phpunit --configuration=Tests/Build/UnitTests.xml"
     },
     "extra": {
         "typo3/cms": {

@@ -47,10 +47,26 @@
         }
     },
     "scripts": {
+        "check": [
+            "@check:cs",
+            "@check:phpstan",
+            "@check:typoscript",
+            "@check:xliff"
+        ],
         "check:cs": "php-cs-fixer fix --config=Build/config/php-cs-fixer/config.php --dry-run --diff",
         "check:phpstan": "phpstan analyse --configuration=Build/config/phpstan/phpstan.neon",
+        "check:typoscript": "typoscript-lint --config=Build/config/typoscript-lint/config.yaml --fail-on-warnings",
+        "check:xliff": "php Build/Scripts/xliffLint.php Resources/Private/Language",
+        "ci:check": [
+            "@ci:check:cs",
+            "@ci:check:phpstan",
+            "@ci:check:typoscript",
+            "@ci:check:xliff"
+        ],
         "ci:check:cs": "php-cs-fixer fix --config=Build/config/php-cs-fixer/config.php --dry-run --diff --show-progress=none --no-interaction",
         "ci:check:phpstan": "phpstan analyse --configuration=Build/config/phpstan/phpstan.neon --error-format=github --no-progress",
+        "ci:check:typoscript": "typoscript-lint --config=Build/config/typoscript-lint/config.yaml --fail-on-warnings --format=checkstyle",
+        "ci:check:xliff": "php Build/Scripts/xliffLint.php Resources/Private/Language --format=github",
         "fix:cs": "php-cs-fixer fix --config=Build/config/php-cs-fixer/config.php"
     },
     "extra": {

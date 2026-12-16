@@ -48,7 +48,9 @@
     },
     "scripts": {
         "check:cs": "php-cs-fixer fix --config=Build/config/php-cs-fixer/config.php --dry-run --diff",
+        "check:phpstan": "phpstan analyse --configuration=Build/config/phpstan/phpstan.neon",
         "ci:check:cs": "php-cs-fixer fix --config=Build/config/php-cs-fixer/config.php --dry-run --diff --show-progress=none --no-interaction",
+        "ci:check:phpstan": "phpstan analyse --configuration=Build/config/phpstan/phpstan.neon --error-format=github --no-progress",
         "fix:cs": "php-cs-fixer fix --config=Build/config/php-cs-fixer/config.php"
     },
     "extra": {

@@ -13,13 +13,12 @@ declare(strict_types=1);
 
 namespace Leuchtfeuer\Typo3MauticForm\Service;
 
-class SanitizingHostnameService
+final class SanitizingHostnameService
 {
-    public function normalizeUrlScheme(string $url): string
+    public function removeSchemeAndTrailingSlash(string $url): string
     {
-        $urlReplaced = preg_replace('#^https?://#i', '', $url);
+        $urlWithoutScheme = preg_replace('#^https?://#i', '', $url) ?? $url;
 
-        return rtrim($urlReplaced, '/');
+        return rtrim($urlWithoutScheme, '/');
     }
-
 }

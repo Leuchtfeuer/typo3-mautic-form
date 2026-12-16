@@ -20,7 +20,7 @@ class SanitizeHostname
     public function evaluateFieldValue($value, $is_in, &$set)
     {
         $service = new SanitizingHostnameService();
-        return $service->normalizeUrlScheme($value);
+        return $service->removeSchemeAndTrailingSlash($value);
     }
 
 }

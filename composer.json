@@ -3,8 +3,12 @@
     "type": "typo3-cms-extension",
     "description": "TYPO3 plugin to seamlessly integrate forms generated in Mautic Open Source Marketing Automation.",
     "homepage": "https://leuchtfeuer.com",
-    "license": ["GPL-2.0-or-later"],
-    "keywords": ["TYPO3 CMS"],
+    "license": [
+        "GPL-2.0-or-later"
+    ],
+    "keywords": [
+        "TYPO3 CMS"
+    ],
     "version": "1.0.5",
     "require": {
         "typo3/cms-core": "^12.4 || ^13.4 || ^14.3",
@@ -13,6 +17,11 @@
     "autoload": {
         "psr-4": {
             "Leuchtfeuer\\Typo3MauticForm\\": "Classes/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Leuchtfeuer\\Typo3MauticForm\\Tests\\": "Tests/"
         }
     },
     "extra": {

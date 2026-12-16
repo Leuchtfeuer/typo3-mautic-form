@@ -9,8 +9,22 @@
     "keywords": [
         "TYPO3 CMS"
     ],
+    "support": {
+        "email": "dev@Leuchtfeuer.com",
+        "issues": "https://github.com/Leuchtfeuer/typo3-mautic-form/issues",
+        "source": "https://github.com/Leuchtfeuer/typo3-mautic-form"
+    },
+    "authors": [
+        {
+            "name": "Dev",
+            "email": "dev@Leuchtfeuer.com",
+            "role": "Developer",
+            "homepage": "https://www.Leuchtfeuer.com"
+        }
+    ],
     "version": "1.0.5",
     "require": {
+        "php": "^8.1",
         "typo3/cms-core": "^12.4 || ^13.4 || ^14.3",
         "typo3/cms-fluid-styled-content": "^12.4 || ^13.4 || ^14.3"
     },

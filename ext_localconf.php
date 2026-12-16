@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Leuchtfeuer\Typo3MauticFormular\Eval\SanitizeHostname;
+use Leuchtfeuer\Typo3MauticForm\Eval\SanitizeHostname;
 
 defined('TYPO3') or die();
 

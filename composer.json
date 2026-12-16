@@ -12,7 +12,7 @@
     },
     "autoload": {
         "psr-4": {
-            "Leuchtfeuer\\Typo3MauticFormular\\": "Classes/"
+            "Leuchtfeuer\\Typo3MauticForm\\": "Classes/"
         }
     },
     "extra": {

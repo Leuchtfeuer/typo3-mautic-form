@@ -1,8 +1,8 @@
 <?php
 
-namespace Leuchtfeuer\Typo3MauticFormular\Eval;
+namespace Leuchtfeuer\Typo3MauticForm\Eval;
 
-use Leuchtfeuer\Typo3MauticFormular\Service\SanitizingHostnameService;
+use Leuchtfeuer\Typo3MauticForm\Service\SanitizingHostnameService;
 
 class SanitizeHostname
 {

@@ -36,7 +36,7 @@ $tempColumns = [
         'config' => [
             'type' => 'input',
             'required' => true,
-            'eval' => 'trim,' . Leuchtfeuer\Typo3MauticFormular\Eval\SanitizeHostname::class,
+            'eval' => 'trim,' . Leuchtfeuer\Typo3MauticForm\Eval\SanitizeHostname::class,
         ],
     ],
 ];

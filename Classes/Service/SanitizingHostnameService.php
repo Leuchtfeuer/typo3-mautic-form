@@ -1,6 +1,6 @@
 <?php
 
-namespace Leuchtfeuer\Typo3MauticFormular\Service;
+namespace Leuchtfeuer\Typo3MauticForm\Service;
 
 class SanitizingHostnameService
 {

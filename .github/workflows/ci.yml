@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Cache Composer packages
+        uses: actions/cache@v6
+        with:
+          path: .cache/composer
+          key: composer-php8.1-typo3-12.4-${{ hashFiles('composer.json') }}
+          restore-keys: composer-php8.1-typo3-12.4-
+
+      - name: Install TYPO3 12.4
+        run: Build/Scripts/runTests.sh -t 12.4 -p 8.1 -s composerUpdate
+
+      - name: Coding standards
+        run: Build/Scripts/runTests.sh -p 8.1 -s composer ci:check:cs
+
+      - name: TypoScript lint
+        run: Build/Scripts/runTests.sh -p 8.1 -s composer ci:check:typoscript
+
+      - name: XLIFF lint
+        run: Build/Scripts/runTests.sh -p 8.1 -s composer ci:check:xliff
+
+  tests:
+    name: TYPO3 ${{ matrix.typo3 }}, PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - typo3: '12.4'
+            php: '8.1'
+          - typo3: '12.4'
+            php: '8.5'
+          - typo3: '13.4'
+            php: '8.2'
+          - typo3: '13.4'
+            php: '8.5'
+          - typo3: '14.3'
+            php: '8.2'
+          - typo3: '14.3'
+            php: '8.5'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Cache Composer packages
+        uses: actions/cache@v6
+        with:
+          path: .cache/composer
+          key: composer-php${{ matrix.php }}-typo3-${{ matrix.typo3 }}-${{ hashFiles('composer.json') }}
+          restore-keys: composer-php${{ matrix.php }}-typo3-${{ matrix.typo3 }}-
+
+      - name: Install TYPO3 ${{ matrix.typo3 }}
+        run: Build/Scripts/runTests.sh -t ${{ matrix.typo3 }} -p ${{ matrix.php }} -s composerUpdate
+
+      - name: PHPStan
+        run: Build/Scripts/runTests.sh -p ${{ matrix.php }} -s composer ci:check:phpstan
+
+      - name: Unit tests
+        run: Build/Scripts/runTests.sh -p ${{ matrix.php }} -s composer ci:tests:unit
+
+      - name: Functional tests
+        run: Build/Scripts/runTests.sh -p ${{ matrix.php }} -s composer ci:tests:functional

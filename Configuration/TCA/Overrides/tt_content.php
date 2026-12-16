@@ -22,7 +22,8 @@ $tempColumns = [
         'label' => 'LLL:EXT:typo3_mautic_form/Resources/Private/Language/locallang_db.xlf:typo3_mautic_form.id',
         'config' => [
             'type' => 'input',
-            'eval' => 'required,int',
+            'required' => true,
+            'eval' => 'int',
             'range' => [
                 'lower' => 1,
                 'upper' => 100000
@@ -35,7 +36,8 @@ $tempColumns = [
         'description' => 'LLL:EXT:typo3_mautic_form/Resources/Private/Language/locallang_db.xlf:typo3_mautic_form.server_url.description',
         'config' => [
             'type' => 'input',
-            'eval' => 'required,trim,' . Leuchtfeuer\Typo3MauticFormular\Eval\SanitizeHostname::class,
+            'required' => true,
+            'eval' => 'trim,' . Leuchtfeuer\Typo3MauticFormular\Eval\SanitizeHostname::class,
         ],
     ],
 ];

@@ -1,0 +1,5 @@
+"tt_content"
+,"uid","pid","sorting","colPos","CType","header","typo3_mautic_server_url","typo3_mautic_form_id"
+,1,1,1,0,"typo3_mautic_form","complete","mautic.example.com",5
+,2,1,2,0,"typo3_mautic_form","without server","",7
+,3,1,3,0,"typo3_mautic_form","without form id","mautic.example.org",0

@@ -25,16 +25,16 @@ jobs:
           restore-keys: composer-php8.1-typo3-12.4-
 
       - name: Install TYPO3 12.4
-        run: Build/Scripts/runTests.sh -t 12.4 -p 8.1 -s composerUpdate
+        run: Build/Scripts/runTests.sh -b docker -t 12.4 -p 8.1 -s composerUpdate
 
       - name: Coding standards
-        run: Build/Scripts/runTests.sh -p 8.1 -s composer ci:check:cs
+        run: Build/Scripts/runTests.sh -b docker -p 8.1 -s composer ci:check:cs
 
       - name: TypoScript lint
-        run: Build/Scripts/runTests.sh -p 8.1 -s composer ci:check:typoscript
+        run: Build/Scripts/runTests.sh -b docker -p 8.1 -s composer ci:check:typoscript
 
       - name: XLIFF lint
-        run: Build/Scripts/runTests.sh -p 8.1 -s composer ci:check:xliff
+        run: Build/Scripts/runTests.sh -b docker -p 8.1 -s composer ci:check:xliff
 
   tests:
     name: TYPO3 ${{ matrix.typo3 }}, PHP ${{ matrix.php }}
@@ -67,13 +67,13 @@ jobs:
           restore-keys: composer-php${{ matrix.php }}-typo3-${{ matrix.typo3 }}-
 
       - name: Install TYPO3 ${{ matrix.typo3 }}
-        run: Build/Scripts/runTests.sh -t ${{ matrix.typo3 }} -p ${{ matrix.php }} -s composerUpdate
+        run: Build/Scripts/runTests.sh -b docker -t ${{ matrix.typo3 }} -p ${{ matrix.php }} -s composerUpdate
 
       - name: PHPStan
-        run: Build/Scripts/runTests.sh -p ${{ matrix.php }} -s composer ci:check:phpstan
+        run: Build/Scripts/runTests.sh -b docker -p ${{ matrix.php }} -s composer ci:check:phpstan
 
       - name: Unit tests
-        run: Build/Scripts/runTests.sh -p ${{ matrix.php }} -s composer ci:tests:unit
+        run: Build/Scripts/runTests.sh -b docker -p ${{ matrix.php }} -s composer ci:tests:unit
 
       - name: Functional tests
-        run: Build/Scripts/runTests.sh -p ${{ matrix.php }} -s composer ci:tests:functional
+        run: Build/Scripts/runTests.sh -b docker -p ${{ matrix.php }} -s composer ci:tests:functional

@@ -15,12 +15,14 @@ namespace Leuchtfeuer\Typo3MauticForm\Eval;
 
 use Leuchtfeuer\Typo3MauticForm\Service\SanitizingHostnameService;
 
-class SanitizeHostname
+final class SanitizeHostname
 {
-    public function evaluateFieldValue($value, $is_in, &$set)
-    {
-        $service = new SanitizingHostnameService();
-        return $service->removeSchemeAndTrailingSlash($value);
-    }
+    public function __construct(
+        private readonly SanitizingHostnameService $sanitizingHostnameService,
+    ) {}
 
+    public function evaluateFieldValue(string $value, string $isIn, bool &$set): string
+    {
+        return $this->sanitizingHostnameService->removeSchemeAndTrailingSlash($value);
+    }
 }

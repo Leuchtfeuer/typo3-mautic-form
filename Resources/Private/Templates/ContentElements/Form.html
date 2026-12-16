@@ -5,8 +5,8 @@
 
 <f:section name="Main">
 
-    <f:if condition="data.typo3_mautic_form_id && data.typo3_mautic_server_url">
-        <script type="text/javascript" src="//{data.typo3_mautic_server_url}/form/generate.js?id={data.typo3_mautic_form_id}"></script>
+    <f:if condition="{data.typo3_mautic_form_id} && {data.typo3_mautic_server_url}">
+        <script src="//{data.typo3_mautic_server_url}/form/generate.js?id={data.typo3_mautic_form_id}"></script>
     </f:if>
 
 </f:section>

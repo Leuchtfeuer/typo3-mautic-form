@@ -48,6 +48,25 @@ Ideas / Future Directions
 * pre-fetching or caching of Form HTML by TYPO3 (but there would be limitations where JS is still needed, e.g. Captchas)
 
 
+## Development
+Checks and tests run in containers and need Docker or Podman. `Build/Scripts/runTests.sh` installs a TYPO3 version and runs the composer scripts:
+
+```bash
+Build/Scripts/runTests.sh -s composerUpdate
+Build/Scripts/runTests.sh -s composer check
+Build/Scripts/runTests.sh -s composer tests
+Build/Scripts/runTests.sh -s composer fix:cs
+```
+
+Without options it uses TYPO3 12.4 and PHP 8.1. Select another combination with `-t` and `-p`, and pass the same `-p` to the following calls:
+
+```bash
+Build/Scripts/runTests.sh -t 14.3 -p 8.5 -s composerUpdate
+Build/Scripts/runTests.sh -p 8.5 -s composer tests
+```
+
+`Build/Scripts/runTests.sh -h` lists all options.
+
 ## Reporting Issues and Ideas
 If you encounter any issues or have other requests, feel free to open an issue:
 

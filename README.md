@@ -18,7 +18,7 @@ For TYPO3 installations using Composer, simply run:
 That's it. No TypoScript setup needed.
 
 ## Requirements
-* TYPO3 v12.x
+* TYPO3 12.4, 13.4 or 14.3
 * Mautic with your prepared form. You need to know the desired form by ID!
 
 ## Usage

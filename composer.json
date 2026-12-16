@@ -46,6 +46,11 @@
             "Leuchtfeuer\\Typo3MauticForm\\Tests\\": "Tests/"
         }
     },
+    "scripts": {
+        "check:cs": "php-cs-fixer fix --config=Build/config/php-cs-fixer/config.php --dry-run --diff",
+        "ci:check:cs": "php-cs-fixer fix --config=Build/config/php-cs-fixer/config.php --dry-run --diff --show-progress=none --no-interaction",
+        "fix:cs": "php-cs-fixer fix --config=Build/config/php-cs-fixer/config.php"
+    },
     "extra": {
         "typo3/cms": {
             "extension-key": "typo3_mautic_form",

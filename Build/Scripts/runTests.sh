@@ -8,8 +8,19 @@
 # themselves are composer scripts, see "composer.json".
 #
 
+removeComposerBuildFiles() {
+    rm -f "${ROOT_DIR}/${COMPOSER_BUILD_FILE}" "${ROOT_DIR}/${COMPOSER_BUILD_FILE%.json}.lock"
+}
+
+cleanUp() {
+    if [ -n "${CONTAINER_BIN}" ]; then
+        ${CONTAINER_BIN} ps --filter "name=-${SUFFIX}" --format "{{.Names}}" | xargs -r ${CONTAINER_BIN} kill >/dev/null 2>&1
+    fi
+    removeComposerBuildFiles
+}
+
 if [ "${CI}" != "true" ]; then
-    trap 'echo "runTests.sh SIGINT signal emitted";exit 2' SIGINT
+    trap 'echo "runTests.sh SIGINT signal emitted";cleanUp;exit 2' SIGINT
 fi
 
 loadHelp() {
@@ -200,11 +211,11 @@ case ${TEST_SUITE} in
             && cp composer.json ${COMPOSER_BUILD_FILE} \
             && composer require --no-ansi --no-interaction --no-progress --no-install typo3/minimal:^${CORE_VERSION} typo3/cms-fluid-styled-content:^${CORE_VERSION} \
             && composer update --no-progress --no-interaction \
-            && composer show | grep -E '^(typo3/cms-core|typo3/testing-framework|phpstan/phpstan) '; \
-            COMPOSER_EXIT_CODE=\$?; rm -f ${COMPOSER_BUILD_FILE} ${COMPOSER_BUILD_FILE%.json}.lock; exit \$COMPOSER_EXIT_CODE"
+            && composer show | grep -E '^(typo3/cms-core|typo3/testing-framework|phpstan/phpstan) '"
         rm -f "${INSTALLED_PHP_VERSION_FILE}"
         ${CONTAINER_BIN} run ${CONTAINER_COMMON_PARAMS} --name composer-update-${SUFFIX} -e COMPOSER=${COMPOSER_BUILD_FILE} ${ADVISORY_PARAMS} ${IMAGE_PHP} /bin/sh -c "${COMMAND}"
         SUITE_EXIT_CODE=$?
+        removeComposerBuildFiles
         if [ ${SUITE_EXIT_CODE} -eq 0 ]; then
             echo "${PHP_VERSION}" > "${INSTALLED_PHP_VERSION_FILE}"
         fi

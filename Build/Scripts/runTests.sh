@@ -31,10 +31,10 @@ Options:
         Container environment. Default: podman if installed, else docker.
 
     -t <12.4|13.4|14.3>
-        TYPO3 version, only with -s composerUpdate. Default: 14.3
+        TYPO3 version, only with -s composerUpdate. Default: 12.4
 
     -p <8.1|8.2|8.3|8.4|8.5>
-        PHP version. Default: 8.5
+        PHP version. Default: 8.1
         TYPO3 12.4 supports PHP 8.1 to 8.5, TYPO3 13.4 and 14.3 PHP 8.2 to 8.5.
 
     -h
@@ -42,9 +42,13 @@ Options:
 
 Examples:
     # Install TYPO3 12.4 with PHP 8.1 and run all checks and tests
-    $0 -t 12.4 -p 8.1 -s composerUpdate
-    $0 -p 8.1 -s composer check
-    $0 -p 8.1 -s composer tests
+    $0 -s composerUpdate
+    $0 -s composer check
+    $0 -s composer tests
+
+    # The same with TYPO3 14.3 and PHP 8.5
+    $0 -t 14.3 -p 8.5 -s composerUpdate
+    $0 -p 8.5 -s composer tests
 
     # Run one functional test
     $0 -s composer tests:functional -- --filter pageRendersScriptTagOnlyForCompleteElements
@@ -62,8 +66,10 @@ cd ../../ || exit 1
 ROOT_DIR="${PWD}"
 
 TEST_SUITE=""
-CORE_VERSION="14.3"
-PHP_VERSION="8.5"
+# The defaults are the lowest supported versions: php-cs-fixer must not introduce syntax the
+# lowest PHP version does not understand.
+CORE_VERSION="12.4"
+PHP_VERSION="8.1"
 CONTAINER_BIN=""
 CONTAINER_INTERACTIVE="-it --init"
 HOST_UID=$(id -u)

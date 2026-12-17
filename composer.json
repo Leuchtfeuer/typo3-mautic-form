@@ -22,7 +22,6 @@
             "homepage": "https://www.Leuchtfeuer.com"
         }
     ],
-    "version": "1.0.5",
     "require": {
         "php": "^8.1",
         "typo3/cms-core": "^12.4 || ^13.4 || ^14.3",
@@ -40,7 +39,11 @@
     },
     "extra": {
         "typo3/cms": {
-            "extension-key": "typo3_mautic_form"
+            "extension-key": "typo3_mautic_form",
+            "version": "2.0.0",
+            "Package": {
+                "providesPackages": {}
+            }
         }
     }
 }

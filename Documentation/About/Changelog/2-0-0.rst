@@ -1,0 +1,33 @@
+.. include:: /Includes.rst.txt
+
+=============
+Version 2.0.0
+=============
+
+This release adds support for TYPO3 13.4 and 14.3 and contains breaking changes, see :ref:`upgrade-2-0-0`.
+
+Download
+========
+
+Download this version from `GitHub <https://github.com/Leuchtfeuer/typo3-mautic-form/releases/tag/v2.0.0>`__.
+
+Added
+=====
+
+* Support for TYPO3 13.4 and 14.3
+* This documentation
+
+Changed
+=======
+
+* The PHP namespace changed from `Leuchtfeuer\Typo3MauticFormular` to `Leuchtfeuer\Typo3MauticForm`
+* `SanitizingHostnameService::normalizeUrlScheme()` is now `removeSchemeAndTrailingSlash()`
+* The template `Form.html` is now `MauticForm.html`
+* The form ID uses the TCA type `number`
+
+Fixed
+=====
+
+* Content elements without Mautic server or with form ID 0 no longer render a broken script tag such as
+  `src="///form/generate.js?id=7"`
+* With EXT:mautic installed, the content element no longer renders the form template of EXT:mautic

@@ -1,0 +1,38 @@
+.. include:: /Includes.rst.txt
+
+==========================
+Version 1.0.5 - 2025/06/30
+==========================
+
+Download
+========
+
+Download this version from `GitHub <https://github.com/Leuchtfeuer/typo3-mautic-form/releases/tag/v1.0.5>`__.
+
+Added
+=====
+
+* The content element has the standard fields header and header layout
+
+Removed
+=======
+
+* The unused requirement `typo3/cms-rte-ckeditor`
+
+All Changes
+===========
+This is a list of all changes in this release::
+
+    2025-06-30 [TASK] refactoring [202506302313] (Commit af7cdc0 by achmedsagitov)
+    2025-06-30 [TASK] changing extension version from 1.0.4 to 1.0.5 [202506302313] (Commit 8e16066 by achmedsagitov)
+    2025-06-30 [TASK] adding standard sections for Mautic-Form template [202506302313] (Commit ad72486 by achmedsagitov)
+    2025-06-30 [TASK] configuring Typoscript paths for Mautic-Form [202506302313] (Commit 84a0c89 by achmedsagitov)
+    2025-06-30 [TASK] adding header and header_layout into Mautic-Form [202506302313] (Commit 7f6c932 by achmedsagitov)
+
+Contributors
+============
+Following people have contributed to this release:
+
+*   achmedsagitov
+
+Thank you very much for your support. The next drink is on us! 🍻

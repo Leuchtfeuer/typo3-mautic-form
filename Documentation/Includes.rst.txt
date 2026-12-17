@@ -1,0 +1,7 @@
+.. This file is included at the very top of every reST file of this manual.
+
+.. role:: php(code)
+.. role:: typoscript(code)
+
+.. default-role:: code
+.. highlight:: php

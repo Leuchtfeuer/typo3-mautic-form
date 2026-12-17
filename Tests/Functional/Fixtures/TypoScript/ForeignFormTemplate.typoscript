@@ -1,0 +1,5 @@
+lib.contentElement {
+    templateRootPaths {
+        200 = EXT:typo3_mautic_form/Tests/Functional/Fixtures/Templates/
+    }
+}

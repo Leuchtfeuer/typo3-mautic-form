@@ -23,6 +23,9 @@ Compatibility
 Links
 =====
 
+:TYPO3 Extension Repository:
+   https://extensions.typo3.org/package/leuchtfeuer/typo3-mautic-form
+
 :Packagist:
    https://packagist.org/packages/leuchtfeuer/typo3-mautic-form
 

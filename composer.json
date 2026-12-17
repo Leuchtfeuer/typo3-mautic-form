@@ -32,6 +32,7 @@
         "helmich/typo3-typoscript-lint": "^3.3",
         "phpstan/phpstan": "^1.12 || ^2.1",
         "saschaegerer/phpstan-typo3": "^1.10 || ^2.2 || ^3.1",
+        "staabm/annotate-pull-request-from-checkstyle": "^1.8",
         "symfony/translation": "^6.4 || ^7.4 || ^8.0",
         "typo3/coding-standards": "^0.8 || ^0.9",
         "typo3/testing-framework": "^8.3 || ^9.7"
@@ -63,7 +64,7 @@
             "@ci:check:typoscript",
             "@ci:check:xliff"
         ],
-        "ci:check:cs": "php-cs-fixer fix --config=Build/config/php-cs-fixer/config.php --dry-run --diff --show-progress=none --no-interaction",
+        "ci:check:cs": "php-cs-fixer fix --config=Build/config/php-cs-fixer/config.php --dry-run --format=checkstyle --show-progress=none --no-interaction | cs2pr",
         "ci:check:phpstan": "phpstan analyse --configuration=Build/config/phpstan/phpstan.neon --error-format=github --no-progress",
         "ci:check:typoscript": "typoscript-lint --config=Build/config/typoscript-lint/config.yaml --fail-on-warnings --format=checkstyle",
         "ci:check:xliff": "php Build/Scripts/xliffLint.php Resources/Private/Language --format=github",

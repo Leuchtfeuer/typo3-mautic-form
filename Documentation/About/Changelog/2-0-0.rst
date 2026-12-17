@@ -36,6 +36,9 @@ All Changes
 ===========
 This is a list of all changes in this release::
 
+    2026-12-17 [DOCS] Link the extension's page in the TYPO3 Extension Repository [TER-552] (Commit 672dd22 by Oliver Heins)
+    2026-12-17 [TASK] Feature #108345: Declare version and provided packages in composer.json [TER-552] (Commit 6614f5c by Oliver Heins)
+    2026-12-17 [DOCS] List all changes of version 2.0.0 [TER-552] (Commit d2d76f8 by Oliver Heins)
     2026-12-17 [DOCS] Point README to the documentation [TER-552] (Commit 8620565 by Oliver Heins)
     2026-12-17 [TASK] Render documentation in test runner and CI [TER-552] (Commit f48e5a7 by Oliver Heins)
     2026-12-17 [DOCS] Add extension documentation [TER-552] (Commit d082bbd by Oliver Heins)

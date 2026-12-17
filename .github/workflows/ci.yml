@@ -42,34 +42,18 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - typo3: '12.4'
+        typo3: ['12.4', '13.4', '14.3']
+        php: ['8.1', '8.2', '8.3', '8.4', '8.5', '8.6']
+        exclude:
+          # TYPO3 13.4 and 14.3 require PHP 8.2
+          - typo3: '13.4'
             php: '8.1'
+          - typo3: '14.3'
+            php: '8.1'
+          # The SQLite driver of TYPO3 12.4 triggers a deprecation since PHP 8.5
           - typo3: '12.4'
-            php: '8.2'
-          - typo3: '12.4'
-            php: '8.3'
-          - typo3: '12.4'
-            php: '8.4'
-          - typo3: '13.4'
-            php: '8.2'
-          - typo3: '13.4'
-            php: '8.3'
-          - typo3: '13.4'
-            php: '8.4'
-          - typo3: '13.4'
             php: '8.5'
-          - typo3: '13.4'
-            php: '8.6'
-          - typo3: '14.3'
-            php: '8.2'
-          - typo3: '14.3'
-            php: '8.3'
-          - typo3: '14.3'
-            php: '8.4'
-          - typo3: '14.3'
-            php: '8.5'
-          - typo3: '14.3'
+          - typo3: '12.4'
             php: '8.6'
     steps:
       - name: Checkout

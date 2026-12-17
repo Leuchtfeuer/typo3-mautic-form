@@ -44,9 +44,9 @@ Options:
     -t <12.4|13.4|14.3>
         TYPO3 version, only with -s composerUpdate. Default: 12.4
 
-    -p <8.1|8.2|8.3|8.4|8.5>
+    -p <8.1|8.2|8.3|8.4|8.5|8.6>
         PHP version. Default: 8.1, with -s composer the PHP version of the last composerUpdate.
-        The CI tests TYPO3 12.4 with PHP 8.1 to 8.4, TYPO3 13.4 and 14.3 with PHP 8.2 to 8.5.
+        The CI tests TYPO3 12.4 with PHP 8.1 to 8.4, TYPO3 13.4 and 14.3 with PHP 8.2 to 8.6.
 
     -h
         Show this help.
@@ -117,7 +117,7 @@ while getopts ":b:s:p:t:h" OPT; do
         p)
             PHP_VERSION=${OPTARG}
             PHP_VERSION_OPTION=${OPTARG}
-            if ! [[ ${PHP_VERSION} =~ ^(8.1|8.2|8.3|8.4|8.5)$ ]]; then
+            if ! [[ ${PHP_VERSION} =~ ^(8.1|8.2|8.3|8.4|8.5|8.6)$ ]]; then
                 INVALID_OPTIONS+=("${OPTARG}")
             fi
             ;;

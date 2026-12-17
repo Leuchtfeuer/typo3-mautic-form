@@ -18,8 +18,15 @@ For TYPO3 installations using Composer, simply run:
 That's it. No TypoScript setup needed.
 
 ## Requirements
-* TYPO3 v12.x
+* TYPO3 12.4, 13.4 or 14.3
 * Mautic with your prepared form. You need to know the desired form by ID!
+
+## Upgrade to 2.0.0
+* Flush all caches after the update.
+* The PHP namespace changed from `Leuchtfeuer\Typo3MauticFormular` to `Leuchtfeuer\Typo3MauticForm`.
+* `SanitizingHostnameService::normalizeUrlScheme()` is now `removeSchemeAndTrailingSlash()`.
+* The template `Form.html` is now `MauticForm.html`. Rename your template if you override it.
+* Content elements without Mautic server or with form ID 0 no longer render a script tag.
 
 ## Usage
 1. In the TYPO3 backend, go to the intended page and create a new content element of type **Mautic Form** (plugin)

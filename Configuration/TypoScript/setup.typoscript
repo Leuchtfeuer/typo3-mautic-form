@@ -1,8 +1,7 @@
 tt_content.typo3_mautic_form =< lib.contentElement
 tt_content.typo3_mautic_form {
-  templateName = Form
+    templateName = MauticForm
     templateRootPaths {
-       0 = EXT:typo3_mautic_form/Resources/Private/Templates/ContentElements/
+        0 = EXT:typo3_mautic_form/Resources/Private/Templates/ContentElements/
     }
 }
-

@@ -3,21 +3,47 @@
     "type": "typo3-cms-extension",
     "description": "TYPO3 plugin to seamlessly integrate forms generated in Mautic Open Source Marketing Automation.",
     "homepage": "https://leuchtfeuer.com",
-    "license": ["GPL-2.0-or-later"],
-    "keywords": ["TYPO3 CMS"],
-    "version": "1.0.5",
+    "license": [
+        "GPL-2.0-or-later"
+    ],
+    "keywords": [
+        "TYPO3 CMS"
+    ],
+    "support": {
+        "email": "dev@Leuchtfeuer.com",
+        "issues": "https://github.com/Leuchtfeuer/typo3-mautic-form/issues",
+        "source": "https://github.com/Leuchtfeuer/typo3-mautic-form"
+    },
+    "authors": [
+        {
+            "name": "Dev",
+            "email": "dev@Leuchtfeuer.com",
+            "role": "Developer",
+            "homepage": "https://www.Leuchtfeuer.com"
+        }
+    ],
     "require": {
-        "typo3/cms-core": "^12.4",
-        "typo3/cms-fluid-styled-content": "^12.4"
+        "php": "^8.1",
+        "typo3/cms-core": "^12.4 || ^13.4 || ^14.3",
+        "typo3/cms-fluid-styled-content": "^12.4 || ^13.4 || ^14.3"
     },
     "autoload": {
         "psr-4": {
-            "Leuchtfeuer\\Typo3MauticFormular\\": "Classes/"
+            "Leuchtfeuer\\Typo3MauticForm\\": "Classes/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Leuchtfeuer\\Typo3MauticForm\\Tests\\": "Tests/"
         }
     },
     "extra": {
         "typo3/cms": {
-            "extension-key": "typo3_mautic_form"
+            "extension-key": "typo3_mautic_form",
+            "version": "2.0.0",
+            "Package": {
+                "providesPackages": {}
+            }
         }
     }
 }

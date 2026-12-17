@@ -1,0 +1,11 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  Leuchtfeuer\Typo3MauticForm\:
+    resource: '../Classes/*'
+
+  Leuchtfeuer\Typo3MauticForm\Eval\SanitizeHostname:
+    public: true

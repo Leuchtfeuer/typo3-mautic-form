@@ -1,0 +1,62 @@
+.. include:: /Includes.rst.txt
+
+==========================
+Version 1.0.3 - 2025/06/20
+==========================
+
+Initial release for TYPO3 12.4, published as `leuchtfeuer/mautic-form` with the extension key `mautic_form`.
+
+Download
+========
+
+Download this version from `GitHub <https://github.com/Leuchtfeuer/typo3-mautic-form/releases/tag/v1.0.3>`__.
+
+Added
+=====
+
+* Content element "Mautic Form" with the fields Mautic server and form ID
+* Removal of scheme and trailing slashes from the Mautic server when saving
+
+All Changes
+===========
+This is a list of all changes in this release::
+
+    2025-06-20 Update README.md (Commit afef570 by Ekkehard Gümbel)
+    2025-06-20 Update composer.json (Commit 883b7bf by Ekkehard Gümbel)
+    2025-06-20 Update version (Commit 76f3cbf by Ekkehard Gümbel)
+    2025-06-20 [BUGFIX] correct README.md [TER-311] (Commit 3c2e730 by Marcus Balasch)
+    2025-06-20 [TASK] adjust namespaces [TER-311] (Commit 9f64226 by Marcus Balasch)
+    2025-06-20 [BUGFIX] adding sanitizing for server_url field [TER-311] [TER-317] (Commit e9023b3 by achmedsagitov)
+    2025-06-20 [TASK] changing extension key to mautic_form [TER-311] [TER-321] (Commit d4a4a83 by achmedsagitov)
+    2025-06-20 [BUGFIX] adding description for url input [TER-311] [TER-318] (Commit 578dcab by achmedsagitov)
+    2025-06-19 [BUGFIX] sanitizing hostname input [TER-311] [TER-317] (Commit d2e4859 by achmedsagitov)
+    2025-06-19 [BUGFIX] rewriting placeholder text and relocating fields [TER-311] [TER-318] (Commit c8a31e2 by achmedsagitov)
+    2025-06-18 Update README.md (Commit 66a23b0 by ekkeguembel)
+    2025-06-16 [TASK] writing readme text [TER-311] [TER-313] (Commit 35a8beb by achmedsagitov)
+    2025-06-16 [BUGFIX] writing README.md [TER-311] [TER-314] (Commit d7d9e01 by achmedsagitov)
+    2025-06-16 [BUGFIX] writing README.md [TER-311] [TER-314] (Commit d68d8f0 by achmedsagitov)
+    2025-06-16 [BUGFIX] writing README.md [TER-311] [TER-314] (Commit 99ee0b3 by achmedsagitov)
+    2025-06-16 [BUGFIX] fixing lacallang and typoscript [TER-311] [TER-315] (Commit 52690a3 by achmedsagitov)
+    2025-06-16 [BUGFIX] removing access palette from CE [TER-311] [TER-315] (Commit de479f2 by achmedsagitov)
+    2025-06-16 [BUGFIX] renaming Extension name [TER-311] [TER-315] (Commit ddd5cf3 by achmedsagitov)
+    2025-06-16 [BUGFIX] renaming Formular zu form [TER-311] [TER-315] (Commit 61f419c by achmedsagitov)
+    2025-06-16 [BUGFIX] adding locallang [TER-311] [TER-315] (Commit c438ed2 by achmedsagitov)
+    2025-06-16 [BUGFIX] extending tt_content [TER-311] [TER-315] (Commit 669fef3 by achmedsagitov)
+    2025-06-13 [TASK] writing readme text [TER-311] [TER-313] (Commit 81f9eeb by achmedsagitov)
+    2025-06-13 [TASK] removing constants.typoscript [TER-311] [TER-313] (Commit dc6774c by achmedsagitov)
+    2025-06-13 [TASK] writing readme text [TER-311] [TER-313] (Commit 686701e by achmedsagitov)
+    2025-06-13 [TASK] writing readme text [TER-311] [TER-313] (Commit a9fe561 by achmedsagitov)
+    2025-06-13 [TASK] writing readme text [TER-311] [TER-313] (Commit 077eda2 by achmedsagitov)
+    2025-06-13 first commit (Commit 819fc37 by achmedsagitov)
+    2025-06-13 [TASK] initial commit (Commit da4a372 by achmedsagitov)
+
+Contributors
+============
+Following people have contributed to this release:
+
+*   achmedsagitov
+*   ekkeguembel
+*   Ekkehard Gümbel
+*   Marcus Balasch
+
+Thank you very much for your support. The next drink is on us! 🍻

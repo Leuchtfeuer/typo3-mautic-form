@@ -36,6 +36,16 @@ jobs:
       - name: XLIFF lint
         run: Build/Scripts/runTests.sh -b docker -p 8.1 -s composer ci:check:xliff
 
+  documentation:
+    name: Documentation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Render documentation
+        run: Build/Scripts/runTests.sh -b docker -s executeRstRendering
+
   tests:
     name: TYPO3 ${{ matrix.typo3 }}, PHP ${{ matrix.php }}
     runs-on: ubuntu-latest

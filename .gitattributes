@@ -3,3 +3,4 @@
 /Tests/ export-ignore
 /.github/ export-ignore
 /Build/ export-ignore
+/Documentation/ export-ignore

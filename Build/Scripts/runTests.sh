@@ -32,10 +32,12 @@ Usage: $0 [options] [-- arguments]
 Options:
     -s <...>
         Specifies which suite to run
-            - clean: remove test and cache files
+            - clean: remove test and cache files and the rendered documentation
             - composer: run composer with the given arguments, e.g. "-s composer check"
             - composerUpdate: install the latest version of the TYPO3 version selected with -t from
               scratch. "composer.json" stays untouched.
+            - executeRstRendering: render the documentation to Documentation-GENERATED-temp/ and fail on
+              rendering warnings and errors
             - update: update existing ghcr.io/typo3/core-testing-* images
 
     -b <docker|podman>
@@ -181,6 +183,8 @@ fi
 
 mkdir -p .cache
 IMAGE_PHP="ghcr.io/typo3/core-testing-php${PHP_VERSION//./}:latest"
+# Pinned like in tea: render-guides has no stable major version yet.
+IMAGE_RST_RENDERING="ghcr.io/typo3-documentation/render-guides:0.47.6"
 
 shift $((OPTIND - 1))
 
@@ -191,7 +195,8 @@ case ${TEST_SUITE} in
         echo -n "Clean test and cache files ... "
         rm -rf \
             .Build/public/typo3temp/var/tests/ \
-            .cache/php-cs-fixer
+            .cache/php-cs-fixer \
+            Documentation-GENERATED-temp
         echo "done"
         SUITE_EXIT_CODE=0
         ;;
@@ -219,6 +224,11 @@ case ${TEST_SUITE} in
         if [ ${SUITE_EXIT_CODE} -eq 0 ]; then
             echo "${PHP_VERSION}" > "${INSTALLED_PHP_VERSION_FILE}"
         fi
+        ;;
+    executeRstRendering)
+        mkdir -p Documentation-GENERATED-temp
+        ${CONTAINER_BIN} run ${CONTAINER_COMMON_PARAMS} --name execute-rst-rendering-${SUFFIX} -v "${ROOT_DIR}":/project ${IMAGE_RST_RENDERING} --fail-on-log --fail-on-error --no-progress --config=Documentation
+        SUITE_EXIT_CODE=$?
         ;;
     update)
         echo "> pull ghcr.io/typo3/core-testing-*:latest versions of those ones that exist locally"

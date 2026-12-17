@@ -6,47 +6,18 @@
 
 
 
-## Installation
-### Composer (recommended)
-For TYPO3 installations using Composer, simply run:
+## Documentation
+Installation, usage, configuration and the upgrade notes are described in the
+[documentation](https://docs.typo3.org/p/leuchtfeuer/typo3-mautic-form/main/en-us/).
 
-- composer require leuchtfeuer/typo3-mautic-form
+The short version:
 
-### Post-Installation
-1. **Apply database schema updates** in the Maintenance module (TYPO3 backend).
+```bash
+composer require leuchtfeuer/typo3-mautic-form
+```
 
-That's it. No TypoScript setup needed.
-
-## Requirements
-* TYPO3 12.4, 13.4 or 14.3
-* Mautic with your prepared form. You need to know the desired form by ID!
-
-## Upgrade to 2.0.0
-* Flush all caches after the update.
-* The PHP namespace changed from `Leuchtfeuer\Typo3MauticFormular` to `Leuchtfeuer\Typo3MauticForm`.
-* `SanitizingHostnameService::normalizeUrlScheme()` is now `removeSchemeAndTrailingSlash()`.
-* The template `Form.html` is now `MauticForm.html`. Rename your template if you override it.
-* Content elements without Mautic server or with form ID 0 no longer render a script tag.
-
-## Usage
-1. In the TYPO3 backend, go to the intended page and create a new content element of type **Mautic Form** (plugin)
-2. Enter:
-    * The hostname of your Mautic server (e.g. `mautic.example.com`) - maybe followed by a path segment (e.g. `www.example.com/mautic`)
-    * The Form ID you want to embed.
-3. Save
-
-
-## Known Limitations, Future Directions
-Known Limitations
-
-* none
-
-Ideas / Future Directions
-
-* Allow configuration of a default Mautic Server 
-* Allow configuration of multiple Mautic Servers, with dropdown to select from in the plugin
-* pre-fetching or caching of Form HTML by TYPO3 (but there would be limitations where JS is still needed, e.g. Captchas)
-
+Then update the database schema and add the content element **Mautic Form** with the hostname of your Mautic server
+and the ID of the form.
 
 ## Development
 Checks and tests run in containers and need Docker or Podman. `Build/Scripts/runTests.sh` installs a TYPO3 version and runs the composer scripts:
@@ -63,6 +34,12 @@ Without options it installs TYPO3 12.4 with PHP 8.1. Select another combination 
 ```bash
 Build/Scripts/runTests.sh -t 14.3 -p 8.5 -s composerUpdate
 Build/Scripts/runTests.sh -s composer tests
+```
+
+Render the documentation to `Documentation-GENERATED-temp/`:
+
+```bash
+Build/Scripts/runTests.sh -s executeRstRendering
 ```
 
 `Build/Scripts/runTests.sh -h` lists all options.

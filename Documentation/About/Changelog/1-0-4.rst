@@ -1,0 +1,34 @@
+.. include:: /Includes.rst.txt
+
+==========================
+Version 1.0.4 - 2025/06/20
+==========================
+
+The package name now contains "TYPO3" to avoid confusion with Mautic plugins.
+
+Download
+========
+
+Download this version from `GitHub <https://github.com/Leuchtfeuer/typo3-mautic-form/releases/tag/v1.0.4>`__.
+
+Changed
+=======
+
+* The package name changed from `leuchtfeuer/mautic-form` to `leuchtfeuer/typo3-mautic-form`
+* The extension key changed from `mautic_form` to `typo3_mautic_form`
+* The PHP namespace changed from `Leuchtfeuer\MauticFormular` to `Leuchtfeuer\Typo3MauticFormular`
+
+All Changes
+===========
+This is a list of all changes in this release::
+
+    2025-06-20 [TASK] re-rename extension and namespace [TER-311] (Commit 64bea42 by Marcus Balasch)
+    2025-06-20 [TASK] re-rename extension and namespace [TER-311] (Commit 72e680b by Marcus Balasch)
+
+Contributors
+============
+Following people have contributed to this release:
+
+*   Marcus Balasch
+
+Thank you very much for your support. The next drink is on us! 🍻

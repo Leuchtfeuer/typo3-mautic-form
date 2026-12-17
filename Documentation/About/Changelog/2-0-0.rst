@@ -1,0 +1,91 @@
+.. include:: /Includes.rst.txt
+
+=============
+Version 2.0.0
+=============
+
+This release adds support for TYPO3 13.4 and 14.3 and contains breaking changes, see :ref:`upgrade-2-0-0`.
+
+Download
+========
+
+Download this version from `GitHub <https://github.com/Leuchtfeuer/typo3-mautic-form/releases/tag/v2.0.0>`__.
+
+Added
+=====
+
+* Support for TYPO3 13.4 and 14.3
+* This documentation
+
+Changed
+=======
+
+* The PHP namespace changed from `Leuchtfeuer\Typo3MauticFormular` to `Leuchtfeuer\Typo3MauticForm`
+* `SanitizingHostnameService::normalizeUrlScheme()` is now `removeSchemeAndTrailingSlash()`
+* The template `Form.html` is now `MauticForm.html`
+* The form ID uses the TCA type `number`
+
+Fixed
+=====
+
+* Content elements without Mautic server or with form ID 0 no longer render a broken script tag such as
+  `src="///form/generate.js?id=7"`
+* With EXT:mautic installed, the content element no longer renders the form template of EXT:mautic
+
+All Changes
+===========
+This is a list of all changes in this release::
+
+    2026-12-17 [DOCS] Link the extension's page in the TYPO3 Extension Repository [TER-552] (Commit 672dd22 by Oliver Heins)
+    2026-12-17 [TASK] Feature #108345: Declare version and provided packages in composer.json [TER-552] (Commit 6614f5c by Oliver Heins)
+    2026-12-17 [DOCS] List all changes of version 2.0.0 [TER-552] (Commit d2d76f8 by Oliver Heins)
+    2026-12-17 [DOCS] Point README to the documentation [TER-552] (Commit 8620565 by Oliver Heins)
+    2026-12-17 [TASK] Render documentation in test runner and CI [TER-552] (Commit f48e5a7 by Oliver Heins)
+    2026-12-17 [DOCS] Add extension documentation [TER-552] (Commit d082bbd by Oliver Heins)
+    2026-12-17 [TASK] Write test matrix as product of versions [TER-552] (Commit fcbc307 by Oliver Heins)
+    2026-12-17 [TASK] List test results by name in CI [TER-552] (Commit a472e76 by Oliver Heins)
+    2026-12-17 [TASK] Annotate coding standard violations in pull requests [TER-552] (Commit c82e19f by Oliver Heins)
+    2026-12-17 [TASK] Test every supported PHP version [TER-552] (Commit d5d822c by Oliver Heins)
+    2026-12-16 [TASK] Use docker in GitHub Actions [TER-552] (Commit b997d13 by Oliver Heins)
+    2026-12-16 [BUGFIX] Remove composer build files after an interrupted install [TER-552] (Commit b4710cf by Oliver Heins)
+    2026-12-16 [TASK] Run composer scripts with the PHP version of the installation [TER-552] (Commit 27d16e7 by Oliver Heins)
+    2026-12-16 [TASK] Show details of deprecations, notices and warnings in tests [TER-552] (Commit c742796 by Oliver Heins)
+    2026-12-16 [DOCS] Describe development setup [TER-552] (Commit 58ed6e3 by Oliver Heins)
+    2026-12-16 [TASK] Exclude development files from archives [TER-552] (Commit c7a6092 by Oliver Heins)
+    2026-12-16 [TASK] Test TYPO3 12.4 up to PHP 8.4 [TER-552] (Commit 410b5eb by Oliver Heins)
+    2026-12-16 [TASK] Run checks and tests in GitHub Actions [TER-552] (Commit f1daa0d by Oliver Heins)
+    2026-12-16 [TASK] Cover frontend rendering by functional tests [TER-552] (Commit d0899ea by Oliver Heins)
+    2026-12-16 [TASK] Cover content element saving by functional tests [TER-552] (Commit 7153753 by Oliver Heins)
+    2026-12-16 [TASK] Add PHPUnit configuration for unit tests [TER-552] (Commit ef9520d by Oliver Heins)
+    2026-12-16 [TASK] Add TypoScript and XLIFF lint [TER-552] (Commit c36b2e8 by Oliver Heins)
+    2026-12-16 [TASK] Add PHPStan configuration [TER-552] (Commit eb0567c by Oliver Heins)
+    2026-12-16 [TASK] Add php-cs-fixer configuration [TER-552] (Commit 06223d2 by Oliver Heins)
+    2026-12-16 [TASK] Default test runner to the lowest supported versions [TER-552] (Commit 701481d by Oliver Heins)
+    2026-12-16 [TASK] Add test runner and development dependencies [TER-552] (Commit fa17a3e by Oliver Heins)
+    2026-12-16 [DOCS] Describe upgrade to 2.0.0 [TER-552] (Commit 89ed579 by Oliver Heins)
+    2026-12-16 [BUGFIX] Use unique template name for the content element [TER-552] (Commit 1b01ac7 by Oliver Heins)
+    2026-12-16 [TASK] Remove unused evaluateFieldValue() parameters [TER-552] (Commit 9f7d82f by Oliver Heins)
+    2026-12-16 [DOCS] Update supported TYPO3 versions [TER-552] (Commit 774979e by Oliver Heins)
+    2026-12-16 [TASK] Add license and git attributes [TER-552] (Commit 49df3bb by Oliver Heins)
+    2026-12-16 [TASK] Complete composer.json metadata [TER-552] (Commit 67b633e by Oliver Heins)
+    2026-12-16 [TASK] Migrate language files to XLIFF 1.2 [TER-552] (Commit a87f242 by Oliver Heins)
+    2026-12-16 [TASK] Indent TypoScript and TSconfig [TER-552] (Commit bcda187 by Oliver Heins)
+    2026-12-16 [BUGFIX] Evaluate form id and server in template condition [TER-552] (Commit cd77cbd by Oliver Heins)
+    2026-12-16 [TASK] Inject hostname service into SanitizeHostname [TER-552] (Commit 57ae80b by Oliver Heins)
+    2026-12-16 [TASK] Rename hostname sanitizing method and cover it by data provider [TER-552] (Commit 053eed2 by Oliver Heins)
+    2026-12-16 [TASK] Simplify ext_localconf and TCA override [TER-552] (Commit 8afc271 by Oliver Heins)
+    2026-12-16 [TASK] Apply coding standards [TER-552] (Commit 6408bd7 by Oliver Heins)
+    2026-12-16 [TASK] Declare strict types in all PHP files [TER-552] (Commit a8a1198 by Oliver Heins)
+    2026-12-16 [TASK] Align PHP namespace with package name [TER-552] (Commit 7434c56 by Oliver Heins)
+    2026-12-16 [TASK] Breaking #105377: Remove dead addPageTSConfig branch [TER-552] [TER-554] (Commit 3c32329 by Oliver Heins)
+    2026-12-16 [TASK] Feature #97193: Use TCA type number for form id [TER-552] [TER-553] (Commit 68733e5 by Oliver Heins)
+    2026-12-16 [TASK] Deprecation #97035: Use required flag in TCA [TER-552] [TER-553] (Commit c9e8412 by Oliver Heins)
+    2026-12-16 [TASK] Allow TYPO3 13.4 and 14.3 [TER-552] [TER-553] [TER-554] (Commit 3405fd8 by Oliver Heins)
+
+Contributors
+============
+Following people have contributed to this release:
+
+*   Oliver Heins
+
+Thank you very much for your support. The next drink is on us! 🍻
